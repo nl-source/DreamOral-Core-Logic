@@ -23,7 +23,7 @@ Leveraging 5+ years of high-end IELTS coaching expertise, DreamOral captures the
 
 ## License · 版权
 
-**Copyright © 2026 Na Lou. All rights reserved. 版权所有，保留所有权利。**
+**Copyright © 2026 DreamOral. All rights reserved. 版权所有，保留所有权利。**
 
 DreamOral is **not open source**. The code, coaching logic, prompts, persona design and text are proprietary. You may not copy, modify, distribute, sell, or use any part of it (including its methods and prompts) in another product, or use it to train AI models, without written permission. See [LICENSE](LICENSE).
 
