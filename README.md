@@ -20,3 +20,11 @@ Leveraging 5+ years of high-end IELTS coaching expertise, DreamOral captures the
 *"We don't just fix grammar; we build the muscle memory for dreams."*
 
 **Founder:** Lonna (Na Lou) | *English Educator & Education Entrepreneur*|Harvard ME.d
+
+## License · 版权
+
+**Copyright © 2026 Na Lou. All rights reserved. 版权所有，保留所有权利。**
+
+DreamOral is **not open source**. The code, coaching logic, prompts, persona design and text are proprietary. You may not copy, modify, distribute, sell, or use any part of it (including its methods and prompts) in another product, or use it to train AI models, without written permission. See [LICENSE](LICENSE).
+
+DreamOral **不是开源项目**。代码、教练逻辑、提示词、角色设计和文字均为专有作品。未经书面许可，不得复制、修改、分发、出售，不得将其任何部分（包括方法和提示词）用于其他产品，也不得用于训练 AI 模型。详见 [LICENSE](LICENSE)。
