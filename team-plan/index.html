@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队两周计划</title>
+<meta name="claude:search" content="A shared team task tracker that splits a startup's software, hardware, marketing and IP work into two-week sprints. Each task lists concrete steps, a deliverable and a quality standard, and teammates claim tasks by name, set status and keep notes. Looks like a clean planning board with a sprint timeline and grouped task tables, similar to a sprint backlog or Kanban sign-up sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE practical, warm team board — a kitchen order rail for a kids' product team
+   IDEA the order-ticket rail: six two-week tickets clipped in a row, each with its goal and live progress
+   PICTURE the sprint rail at the top, filling the first screen; tasks follow as ruled tables
+   COLOUR white / ink #16181d, Pip-yellow slab #ffd84a for the current sprint, tomato #e0482b accent; night #121418
+   TYPE Manrope for numbers, Noto Sans SC for text; LAYOUT rail, then filter bar, then one table per workstream */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121418);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa1ad);--line:light-dark(#e3e5ea,#2a2e36);--card:light-dark(#f6f7f9,#1a1d23);--yel:#ffd84a;--yelink:#3a2d00;--tom:light-dark(#d23f22,#ff7a5c);--ok:light-dark(#1f7a4a,#5fd39a);--warn:light-dark(#a65b00,#ffb45c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,46px)/1.08 Manrope,"Noto Sans SC",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;margin:0}.mute{color:var(--mute)}.small{font-size:13px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.me{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.me input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:180px}
+.rail{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:18px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--line)}
+.tk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px 4px 12px 12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;min-height:0;color:var(--ink)}
+.tk::before{content:"";position:absolute;top:-16px;left:50%;width:12px;height:18px;margin-left:-6px;border-radius:3px;background:var(--mute)}
+.tk.now{background:var(--yel);color:var(--yelink);border-color:#e9bf1d}.tk.now .mute{color:#5b4a00}
+.tk.sel{outline:3px solid var(--tom);outline-offset:2px}
+.tk b{font:800 20px/1 Manrope,sans-serif}.tk .d{font:600 13px Manrope,sans-serif;white-space:nowrap}
+.tk .g{font-size:14px;line-height:1.4}
+.bar{height:8px;border-radius:4px;background:light-dark(#e3e5ea,#2a2e36);overflow:hidden;margin-top:auto}.tk.now .bar{background:#f3e3a0}
+.bar i{display:block;height:100%;background:var(--ok)}.tk.now .bar i{background:#1f7a4a}
+.cnt{font:600 12px Manrope,"Noto Sans SC",sans-serif}
+@media(max-width:900px){.head{grid-template-columns:1fr}.me{justify-content:flex-start}.rail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:520px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>12 周、6 个冲刺：每两周交付一样看得见的东西</h1>
+      <p class="mute" style="margin:0">从 12 月 8 日到 3 月 1 日。每个任务写清楚怎么做、交付什么、做到什么程度算完成。选一个任务，写上名字，边做边写笔记，全队都能看到。</p>
+    </div>
+    <div class="me">
+      <label for="myName" class="small mute">我的名字</label>
+      <input id="myName" placeholder="比如：Louna" autocomplete="name">
+      <span id="sync" class="small mute">连接中…</span>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="small mute" style="margin:10px 0 0">点一张冲刺卡片只看那两周的任务；再点一次看全部。黄色是当前这两周。</p>
+</div></section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
+.chip{min-height:40px;border-radius:999px;padding:0 14px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .sp{flex:1}
+@media(max-width:900px){.tools{position:static}}
+</style>
+<nav class="tools" aria-label="筛选"><div class="wrap">
+  <div id="wsChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  <span class="sp"></span>
+  <button class="chip" id="fOpen" aria-pressed="false">没人认领</button>
+  <button class="chip" id="fMine" aria-pressed="false">我的任务</button>
+  <button class="chip" id="copyBtn">复制为表格</button>
+</div></nav>
+
+<style>
+.ws{margin-top:34px}.ws:first-child{margin-top:0}
+.wsh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:10px}
+.wsh .pct{font:700 14px Manrope,sans-serif;color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td.s{font:700 14px Manrope,sans-serif;white-space:nowrap;width:76px}
+td.s span{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.t{font-weight:700}.steps{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.std{font-size:14px}.std b{font-weight:500;color:var(--tom)}
+.who input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:15px}
+.claim{min-height:40px;font-size:14px;width:100%;white-space:nowrap}
+.st{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;width:100%;font-size:15px}
+.st.doing{border-color:var(--warn);color:var(--warn)}.st.done{border-color:var(--ok);color:var(--ok)}.st.stuck{border-color:var(--tom);color:var(--tom)}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);resize:vertical;font-size:15px;line-height:1.45}
+.meta{font-size:12px;color:var(--mute);margin-top:4px;min-height:16px}
+tr.isdone .t{text-decoration:line-through;text-decoration-color:var(--ok)}
+.x{font-size:12px;color:var(--mute);border:0;background:none;min-height:auto;padding:4px 0;text-decoration:underline}
+col.c1{width:80px}col.c2{width:32%}col.c3{width:24%}col.c4{width:130px}col.c5{width:110px}
+@media(max-width:600px){col{width:auto!important}td.s{width:auto}}
+.empty{padding:30px 0;color:var(--mute)}
+</style>
+<main class="band" style="padding-top:28px"><div class="wrap" id="list"></div></main>
+
+<style>
+.add{background:var(--card);border-top:1px solid var(--line)}
+.add form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.add input,.add select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.add .w2{grid-column:span 2}
+@media(max-width:700px){.add form{grid-template-columns:1fr}.add .w2{grid-column:auto}}
+.dod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.dod p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:700px){.dod{grid-template-columns:1fr}}
+</style>
+<section class="band add"><div class="wrap">
+  <h2>怎么用这张表</h2>
+  <div class="dod">
+    <div><b>认领</b><p>先在右上角填名字，再点“我来做”。一个任务一个负责人；需要帮手就写在笔记里。</p></div>
+    <div><b>完成</b><p>交付物做出来，并且达到“完成标准”那一栏，才改成“完成”。在笔记里放链接（文档、视频、照片）。</p></div>
+    <div><b>卡住</b><p>卡住超过 3 天就改成“卡住”，在笔记里写清楚缺什么，每两周的周一开会时一起解决。</p></div>
+  </div>
+  <h2 style="margin-top:34px">加一个任务</h2>
+  <form id="addForm">
+    <select id="aWs" aria-label="工作线"></select>
+    <select id="aSp" aria-label="两周"></select>
+    <input id="aTitle" class="w2" placeholder="任务名称" required>
+    <input id="aDel" class="w2" placeholder="交付物：做出来的是什么">
+    <input id="aStd" placeholder="完成标准：怎样算做好">
+    <button type="submit">添加</button>
+  </form>
+  <p class="small mute" id="addMsg"></p>
+</div></section>
+
+<script>
+{
+const SPRINTS=[
+ {n:1,from:"2026-12-08",to:"2026-12-21",goal:"摸清问题、约好人：游戏问题清单、音频问题记录、约 Alex、Jashin 和 i-lab 律师"},
+ {n:2,from:"2026-12-22",to:"2027-01-04",goal:"假期小步走：修游戏 P0、招募 10 个家庭、音频改进、玩偶打样"},
+ {n:3,from:"2027-01-05",to:"2027-01-18",goal:"第一轮儿童测试：10 个孩子玩完，反馈同步设计组"},
+ {n:4,from:"2027-01-19",to:"2027-02-01",goal:"按反馈迭代，做出 3 套可测试的玩偶原型"},
+ {n:5,from:"2027-02-02",to:"2027-02-15",goal:"第二轮验证 + 对外：预售名单、宣传素材"},
+ {n:6,from:"2027-02-16",to:"2027-03-01",goal:"展示和发布准备：演示版本、demo 视频、路演材料"}
+];
+const WS=[
+ {k:"game",name:"游戏迭代 · Pip 的小厨房",grp:"软件"},
+ {k:"test",name:"儿童用户测试",grp:"软件"},
+ {k:"elec",name:"电子组装 · 音频",grp:"硬件"},
+ {k:"toy",name:"毛绒玩偶外观和制作",grp:"硬件"},
+ {k:"proj",name:"投影 · Processing",grp:"硬件"},
+ {k:"sell",name:"社媒销售（和 Jashin）",grp:"市场"},
+ {k:"cust",name:"客户调研",grp:"市场"},
+ {k:"pub",name:"宣传",grp:"市场"},
+ {k:"ip",name:"知识产权 · i-lab 律师",grp:"IP"}
+];
+const T=[
+ ["G1","game",1,"整理游戏现有问题清单",["团队 3 人各完整玩一遍学徒模式和出售模式","每个问题录屏或截图，写复现步骤","按 P0 卡住/崩溃、P1 影响体验、P2 小问题排序"],"问题清单（共享文档）","≥15 条，每条有截图和优先级；P0 全部能复现"],
+ ["G2","game",1,"定下 v8 的改进范围",["从清单里选：全部 P0 + 最多 5 个 P1","每项写验收条件","和设计组过一遍"],"v8 范围表","设计组同意；每项都有一句可检查的验收条件"],
+ ["G3","game",2,"做出 v8：修 P0，打磨厨房流程",["修全部 P0","完成选中的 P1","每修一项按验收条件自测"],"v8 可玩链接 + 改动记录","连续玩 5 局无崩溃、无卡关；安静环境下 20 句语音识别 ≥16 句正确"],
+ ["G4","game",3,"按第一轮测试反馈做 v8.1",["读测试报告，挑出 ≥3 个孩子都遇到的问题","逐条修改或写明不改的理由","请没玩过的人再试一次"],"v8.1 链接 + 反馈处理表","高频问题 100% 有处理结论；新玩家能不靠大人提示玩完一关"],
+ ["G5","game",4,"难度分级：5–6 岁 / 7–8 岁",["调整单词量、限时、提示次数","开始界面加年龄选择","各找 1 个孩子试"],"带年龄选择的版本","两个年龄段各有 1 个孩子能玩完一道菜，没有哭或放弃"],
+ ["G6","game",6,"展示用冻结版本 + 1–2 分钟 demo 视频",["冻结功能，只修 bug","录一段真实孩子玩的片段（家长书面同意）","剪辑配字幕"],"冻结版链接 + demo 视频","视频 ≤2 分钟、有中英字幕；冻结版连续演示 3 次不出错"],
+ ["U1","test",1,"写儿童测试方案",["目标和要回答的 3 个问题","流程：每个孩子 20 分钟（热身、玩、问答）","观察表 + ≤8 个儿童友好问题（笑脸 1–5 分）","家长同意书（含录像、照片使用）"],"测试方案 + 观察表 + 同意书","问 i-lab 或导师确认是否需要 IRB 或其他审批；同意书经确认后才招募"],
+ ["U2","test",2,"招募 10 个 5–8 岁孩子",["列渠道：同学/老师的孩子、社区中心、中文学校、家长群","发招募信息和时间表","确认时间、地点、家长同意"],"报名表（姓名用代号）","确认 ≥10 个家庭；5–6 岁和 7–8 岁各 ≥4 个；全部签了同意书"],
+ ["U3","test",2,"先试 2 个孩子，修流程",["按方案完整跑 2 场","记录哪里卡住、哪些问题孩子听不懂","改方案"],"试点记录 + 方案 v2","每场 ≤25 分钟；问题孩子都能听懂"],
+ ["U4","test",3,"完成 10 个孩子的测试",["每场 1 人主持、1 人记录","录像或录音（有同意的才录）","当天整理观察表"],"10 份观察表 + 原始记录","10 份齐全；每份都有完成率、主动说话次数、喜欢程度三项数据"],
+ ["U5","test",3,"汇总反馈，同步给设计组",["归类问题，统计几个孩子遇到","写 1 页报告：做得好的 3 点、要改的 5 点","开 30 分钟同步会，每个问题定负责人"],"1 页测试报告 + 同步会纪要","最后一场测试后 48 小时内发出；每个问题都有负责人"],
+ ["U6","test",5,"第二轮测试：5 个孩子验证改进",["只测 v8.1 改过的地方","和第一轮数据对比"],"对比报告","主要指标有提升，或写清楚原因"],
+ ["E1","elec",1,"把音频问题记录清楚",["录 3 段样本：XIAO 电流声、小智识别不准、小智打断说话","拍接线照片、画接线图","列出已经试过的方法和结果"],"1 页问题说明 + 录音 + 照片","Alex 看完不用再问基本情况就能给建议"],
+ ["E2","elec",1,"约 Alex 当面排查",["发问题说明，约 30–45 分钟","带上板子、喇叭、万用表","会上记录他的建议"],"会议记录 + 下一步清单","每条建议都有负责人和日期"],
+ ["E3","elec",2,"实施音频改进并做对比",["按建议改：电源/地线、I2S 接线、增益、换功放或喇叭","每改一项录一段，前后对比"],"改进前后录音对比 + 最终接线图","1 米外听不到底噪；20 句识别 ≥17 句正确；小智不再抢话"],
+ ["E4","elec",3,"两块板固定装进盒子",["焊到洞洞板或用短线固定","整理线材，USB 口对准盒子开孔","摇晃测试、连续工作测试"],"装好的一台","摇晃不松脱；连续工作 1 小时不掉线、不发烫"],
+ ["E5","elec",4,"再做 2 台，一共 3 台",["按 E4 做法复制","每台编号，记录 MAC 和配置"],"3 台可测试的设备 + 组装说明","3 台都通过 E4 的测试；照说明新队员能装出来"],
+ ["F1","toy",1,"用纸样打一只样品",["用便宜的布按 Letter 纸样做","检查盒子放进/取出、摄像头孔、喇叭位置"],"样品 1 只 + 问题照片","盒子能放进去拿出来；摄像头不被挡；隔着布说话小智能听懂"],
+ ["F2","toy",2,"定外观方案",["做 2–3 个方案：颜色、面料、表情","请 3–5 个孩子或家长选"],"外观方案板 + 投票结果","选定 1 个方案并写下理由"],
+ ["F3","toy",3,"做出正式版 1 只",["面料 + 透声网布","魔术贴或拉链开口，方便取盒子","留 USB 线出口"],"正式版玩偶 1 只","安全：小零件缝牢、拽不下来；没有尖角；外套能拆洗"],
+ ["F4","toy",4,"做 3 只给测试和展示用",["按 F3 复制","写制作步骤和用料单，算每只成本"],"3 只玩偶 + 用料和成本表","3 只外观一致；成本表算到每只多少钱"],
+ ["P1","proj",1,"确定投影要做什么",["想 3 个点子：投游戏画面？投乐高识别结果？投互动场景？","每个画一张草图","队里投票选 1 个"],"1 页概念 + 草图","选定 1 个，写清孩子会怎么玩"],
+ ["P2","proj",2,"技术验证：Processing 读摄像头并投影",["Processing 或 p5.js 读摄像头","在桌面上投出互动效果","测延迟"],"可运行的草图 + 演示视频","投影画面延迟 <1 秒；正常室内光线下看得清"],
+ ["P3","proj",3,"和小厨房或乐高场景做成一个 demo",["接上游戏或乐高识别","找 1 个孩子试"],"demo 版本","孩子不用教就知道怎么和投影互动"],
+ ["P4","proj",5,"放进第二轮测试",["和 U6 一起测","记录孩子停留时间"],"测试记录","有数据决定投影留不留"],
+ ["S1","sell",1,"和 Jashin 开会：社媒销售计划",["准备：产品介绍、目标用户、我们有的素材","会上定：平台、频率、预算、谁发"],"会议纪要 + 1 页社媒计划","计划写清平台、每周几条、谁负责"],
+ ["S2","sell",3,"品牌基础：名字、一句话介绍、账号",["确定名字和一句话介绍","头像、封面","注册账号"],"品牌一页 + 账号","全队同意；所有平台名字一致"],
+ ["S3","sell",4,"开始发内容",["每周 2–3 条：制作过程、玩偶、游戏片段","孩子出镜必须有家长书面同意","每两周看一次数据"],"已发内容列表 + 数据表","每两周 ≥5 条；记录播放、点赞、私信"],
+ ["S4","sell",5,"开预售/意向名单",["做一个简单的报名页","在社媒发链接"],"报名页 + 名单","≥50 个有效报名"],
+ ["C1","cust",1,"写家长访谈提纲",["8–10 个问题：痛点、现在用什么、愿意花多少钱、在哪里买"],"访谈提纲","问题不引导；试问 1 位家长后修改"],
+ ["C2","cust",2,"访谈 8–10 位 5–8 岁孩子的家长",["线上或线下 20 分钟","记录原话"],"访谈记录","≥8 位；每份有原话记录"],
+ ["C3","cust",2,"竞品表",["5–8 个儿童 AI 玩具或英语学习产品","价格、功能、评价、我们的差别"],"竞品对比表","每个竞品都有价格和来源链接"],
+ ["C4","cust",3,"客户画像和定价建议",["总结访谈前 5 个洞察","写 1–2 个家长画像","给出价格区间建议"],"1 页客户总结","每个结论都能指回访谈原话"],
+ ["R1","pub",3,"列宣传机会",["i-lab 活动、demo day、比赛","校园媒体、学校新闻"],"机会日历","每个机会都有截止日期和负责人"],
+ ["R2","pub",5,"做 press kit",["一段话介绍、团队照、产品照、demo 视频链接"],"press kit 文件夹","一份就能发给媒体或评委"],
+ ["R3","pub",6,"至少参加 1 次展示或投稿 1 次",["按机会日历报名","准备 3 分钟讲稿"],"展示或投稿记录","完成 1 次，收集反馈"],
+ ["I1","ip",1,"预约 i-lab 律师",["查 i-lab 法律咨询时间","发邮件预约"],"确认的会议时间","在 S2 结束前见到律师"],
+ ["I2","ip",1,"准备咨询材料",["产品 1 页说明和独特点","用到的开源项目和许可证清单（如 xiaozhi-esp32、MediaPipe、p5.js）","团队成员分工和贡献","要问的问题：专利、商标、团队协议、儿童隐私（COPPA）"],"咨询材料包","问题清单 ≤10 条，按重要性排序"],
+ ["I3","ip",2,"和律师见面并记录",["会上记录每个问题的建议","确认下一步和费用"],"会议纪要 + 行动清单","每条行动都有负责人和日期"],
+ ["I4","ip",3,"执行律师给的行动清单",["例如：商标检索、团队协议、隐私政策草稿","需要时再约第二次"],"行动清单完成记录","全部完成，或写清楚为什么推迟"]
+];
+const STAT={todo:"未开始",doing:"进行中",stuck:"卡住",done:"完成"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const md=s=>{const [y,m,d]=s.split("-").map(Number);return `${m}/${d}`};
+const todayStr=(()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`})();
+const curSprint=(SPRINTS.find(s=>todayStr>=s.from&&todayStr<=s.to)||(todayStr<SPRINTS[0].from?SPRINTS[0]:SPRINTS[5])).n;
+
+let tasks=T.map(([id,ws,sp,title,steps,del,std])=>({id,ws,sp,title,steps,del,std}));
+let extra=[], st={}, db=null, fWs=null, fSp=null, fOpen=false, fMine=false;
+let me=""; try{me=localStorage.getItem("planName")||""}catch(e){}
+$("myName").value=me;
+$("myName").addEventListener("input",e=>{me=e.target.value.trim();try{localStorage.setItem("planName",me)}catch(_){} if(fMine)render()});
+
+const all=()=>tasks.concat(extra);
+const stOf=id=>st[id]||{};
+function renderRail(){
+  $("rail").innerHTML=SPRINTS.map(s=>{
+    const ts=all().filter(t=>t.sp===s.n), done=ts.filter(t=>stOf(t.id).status==="done").length, claimed=ts.filter(t=>stOf(t.id).name).length;
+    return `<button class="tk${s.n===curSprint?" now":""}${fSp===s.n?" sel":""}" data-sp="${s.n}" aria-pressed="${fSp===s.n}">
+      <b>S${s.n}</b><span class="d">${md(s.from)} – ${md(s.to)}</span><span class="g">${esc(s.goal)}</span>
+      <span class="cnt">${ts.length} 个任务 · ${claimed} 已认领 · ${done} 完成</span>
+      <span class="bar"><i style="width:${ts.length?Math.round(done/ts.length*100):0}%"></i></span></button>`}).join("");
+}
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".tk");if(!b)return;const n=+b.dataset.sp;fSp=fSp===n?null:n;renderRail();render()});
+
+$("wsChips").innerHTML=`<button class="chip" data-ws="" aria-pressed="true">全部</button>`+WS.map(w=>`<button class="chip" data-ws="${w.k}" aria-pressed="false">${esc(w.name.split(" · ")[0])}</button>`).join("");
+$("wsChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fWs=b.dataset.ws||null;for(const c of $("wsChips").children)c.setAttribute("aria-pressed",String((c.dataset.ws||null)===fWs));render()});
+$("fOpen").onclick=()=>{fOpen=!fOpen;$("fOpen").setAttribute("aria-pressed",fOpen);render()};
+$("fMine").onclick=()=>{fMine=!fMine;$("fMine").setAttribute("aria-pressed",fMine);render()};
+
+function rowHtml(t){
+  const s=stOf(t.id), sp=SPRINTS[t.sp-1]||SPRINTS[0], status=s.status||"todo";
+  const who=s.name?`<input value="${esc(s.name)}" data-act="name" aria-label="负责人">`:`<button class="claim" data-act="claim">我来做</button>`;
+  return `<tr data-id="${esc(t.id)}" class="${status==="done"?"isdone":""}">
+    <td class="s">S${t.sp}<span>${md(sp.from)}–${md(sp.to)}</span></td>
+    <td><div class="t">${esc(t.title)}</div>${t.steps&&t.steps.length?`<ol class="steps">${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}${t.extra?`<button class="x" data-act="del">删除这个任务</button>`:""}</td>
+    <td class="std"><div>${esc(t.del||"—")}</div><div style="margin-top:6px"><b>标准：</b>${esc(t.std||"—")}</div></td>
+    <td class="who">${who}</td>
+    <td><select class="st ${status}" data-act="status" aria-label="状态">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===status?" selected":""}>${v}</option>`).join("")}</select></td>
+    <td><textarea data-act="notes" placeholder="进展、链接、需要的帮助…" aria-label="笔记">${esc(s.notes||"")}</textarea><div class="meta">${s.by?`${esc(s.by)} 更新于 ${esc(s.at||"")}`:""}</div></td>
+  </tr>`;
+}
+function render(){
+  const list=all().filter(t=>(!fWs||t.ws===fWs)&&(!fSp||t.sp===fSp)&&(!fOpen||!stOf(t.id).name)&&(!fMine||(me&&stOf(t.id).name===me)));
+  const html=WS.map(w=>{
+    const rows=list.filter(t=>t.ws===w.k).sort((a,b)=>a.sp-b.sp);
+    if(!rows.length)return"";
+    const allw=all().filter(t=>t.ws===w.k), done=allw.filter(t=>stOf(t.id).status==="done").length;
+    return `<section class="ws"><div class="wsh"><h2>${esc(w.name)}</h2><span class="small mute">${w.grp}</span><span class="pct">${done}/${allw.length} 完成</span></div>
+      <table class="stack"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col></colgroup>
+      <thead><tr><th>两周</th><th>任务和步骤</th><th>交付物和完成标准</th><th>负责人</th><th>状态</th><th>笔记</th></tr></thead>
+      <tbody>${rows.map(rowHtml).join("")}</tbody></table></section>`}).join("");
+  $("list").innerHTML=html||`<p class="empty">${fMine&&!me?"先在右上角填你的名字。":"没有符合条件的任务。"}</p>`;
+}
+
+function stamp(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+async function save(id,patch){
+  const next={...stOf(id),...patch,by:me||"匿名",at:stamp()};
+  st[id]=next;
+  if(!db){$("sync").textContent="只在本页有效（没有连上共享保存）";return}
+  try{$("sync").textContent="保存中…";await db.doc("plan/"+id).set(next);$("sync").textContent="已保存"}
+  catch(e){$("sync").textContent="保存失败："+(e.message||e)}
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.closest("tr").dataset.id;
+  if(b.dataset.act==="claim"){if(!me){$("myName").focus();$("sync").textContent="先填名字再认领";return}save(id,{name:me,status:stOf(id).status==="done"?"done":"doing"});render();renderRail()}
+  if(b.dataset.act==="del"&&db){db.doc("extra/"+id).delete().catch(err=>$("sync").textContent="删除失败："+err.message)}
+});
+$("list").addEventListener("change",e=>{
+  const el=e.target,act=el.dataset.act;if(!act)return;const id=el.closest("tr").dataset.id;
+  if(act==="status"){save(id,{status:el.value});render();renderRail()}
+  if(act==="name"){save(id,{name:el.value.trim()});if(!el.value.trim()){render();renderRail()}}
+  if(act==="notes")save(id,{notes:el.value});
+});
+
+const wsSel=$("aWs"),spSel=$("aSp");
+wsSel.innerHTML=WS.map(w=>`<option value="${w.k}">${esc(w.name)}</option>`).join("");
+spSel.innerHTML=SPRINTS.map(s=>`<option value="${s.n}"${s.n===curSprint?" selected":""}>S${s.n} · ${md(s.from)}–${md(s.to)}</option>`).join("");
+$("addForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){$("addMsg").textContent="没有连上共享保存，暂时不能加任务。";return}
+  const id="x"+Date.now().toString(36);
+  const t={ws:wsSel.value,sp:+spSel.value,title:$("aTitle").value.trim(),del:$("aDel").value.trim(),std:$("aStd").value.trim(),by:me||"匿名"};
+  if(!t.title)return;
+  try{await db.doc("extra/"+id).set(t);$("addMsg").textContent="已添加。";e.target.reset();spSel.value=curSprint}
+  catch(err){$("addMsg").textContent="添加失败："+(err.message||err)}
+});
+
+$("copyBtn").addEventListener("click",async()=>{
+  const head=["工作线","两周","日期","任务","步骤","交付物","完成标准","负责人","状态","笔记"];
+  const clean=v=>String(v??"").replace(/[\t\n]+/g," ");
+  const rows=all().map(t=>{const s=stOf(t.id),sp=SPRINTS[t.sp-1];return [WS.find(w=>w.k===t.ws)?.name,"S"+t.sp,`${md(sp.from)}–${md(sp.to)}`,t.title,(t.steps||[]).join("；"),t.del,t.std,s.name,STAT[s.status||"todo"],s.notes].map(clean).join("\t")});
+  try{await navigator.clipboard.writeText([head.join("\t"),...rows].join("\n"));$("copyBtn").textContent="已复制，可粘贴到表格"}
+  catch(e){$("copyBtn").textContent="复制失败"}
+  setTimeout(()=>$("copyBtn").textContent="复制为表格",2500);
+});
+
+renderRail();render();
+const timer=setTimeout(()=>{if(!db)$("sync").textContent="共享保存没有连上：改动只留在本页"},10000);
+window.claude?.use?.("db").then(d=>{
+  if(!d){clearTimeout(timer);$("sync").textContent="共享保存不可用（请登录 claude.ai 打开）";return}
+  db=d;
+  db.collection("plan").onSnapshot(snap=>{
+    clearTimeout(timer);
+    const fresh={};for(const doc of snap.docs)fresh[doc.id]=doc.data();
+    const f=document.activeElement, editing=f&&f.closest&&f.closest("tr")?.dataset.id;
+    const keep=editing&&f.tagName==="TEXTAREA"?{id:editing,val:f.value,pos:f.selectionStart}:null;
+    st=fresh;$("sync").textContent="已同步 · 全队共享";
+    if(!keep){render();renderRail();return}
+    st[keep.id]={...(st[keep.id]||{}),notes:keep.val};render();renderRail();
+    const ta=document.querySelector(`tr[data-id="${CSS.escape(keep.id)}"] textarea`);if(ta){ta.focus();ta.setSelectionRange(keep.pos,keep.pos)}
+  },err=>{clearTimeout(timer);$("sync").textContent="同步出错："+(err.message||err)});
+  db.collection("extra").onSnapshot(snap=>{
+    extra=snap.docs.map(doc=>{const x=doc.data();return{id:doc.id,ws:WS.some(w=>w.k===x.ws)?x.ws:"game",sp:Math.min(6,Math.max(1,+x.sp||1)),title:x.title,steps:[],del:x.del,std:x.std,extra:true}});
+    render();renderRail();
+  },()=>{});
+}).catch(()=>{clearTimeout(timer);$("sync").textContent="共享保存不可用"});
+}
+</script>
+</body>
+</html>
