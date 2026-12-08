@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 团队名单：只有这些 Google 邮箱能看和改。邮箱全部写小写。
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          "you@gmail.com",
+          "teammate1@gmail.com",
+          "teammate2@gmail.com"
+        ];
+    }
+    match /{document=**} {
+      allow read, write: if isMember();
+    }
+  }
+}
